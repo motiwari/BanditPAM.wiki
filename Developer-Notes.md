@@ -18,5 +18,10 @@ This is a space for code contributors to keep track of notes and learnings that 
 - Give each thread a local copy of cache
 - Helpful resource: Lecture 9 of series in OMP
 
+### Potential OpenMP Improvements:
+- Good practice to have default(none) inside all omp parallel workspace constructs
+- Prevent false sharing among threads for better speedups (This is dependent on local cache line size and datatype sizes)
+- Consider using loop reductions via OpenMP
+
 ### Potential frameworks to investigate:
 - [pbr](https://docs.openstack.org/pbr/latest/)
