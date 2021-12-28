@@ -17,3 +17,6 @@ This is a space for code contributors to keep track of notes and learnings that 
 - Move to multi-producer single-consumer queue for cache so that cache can be dynamically resized
 - Give each thread a local copy of cache
 - Helpful resource: Lecture 9 of series in OMP
+
+### Potential frameworks to investigate:
+- [pbr](https://docs.openstack.org/pbr/latest/)
