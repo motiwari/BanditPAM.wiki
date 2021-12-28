@@ -25,3 +25,5 @@ This is a space for code contributors to keep track of notes and learnings that 
 
 ### Potential frameworks to investigate:
 - [pbr](https://docs.openstack.org/pbr/latest/)
+- [Cython](https://www.quora.com/What-is-the-difference-between-Cython-and-CPython#:~:text=CPython%20is%20a%20Python%20Interpreter,To%20answer%20your%20question) -- Cython will likely be MUCH faster. It's how the [`sklearn` implementation of `KMeans`](https://github.com/scikit-learn/scikit-learn/blob/0d378913be6d7e485b792ea36e9268be31ed52d0/sklearn/cluster/_k_means_lloyd.pyx)
+- Numba
