@@ -12,6 +12,7 @@ This is a space for code contributors to keep track of notes and learnings that 
 ### Gotchas:
 - `setuptools` will always, at least partly, use the compiler that Python was compiled with. This causes a problem, e.g., when trying to install `clang`-compiled BanditPAM on `gcc`-compiled Python and was resulting in errors. This CANNOT be fixed by modifying the `CC` environment variable. See https://github.com/pypa/setuptools/issues/1732
 - You may occasionally get a bug like `(Producer: 'LLVM13.0.0' Reader: 'LLVM 12.0.0')`; somehow this was the case in `base` after uninstalling and reinstalling some `brew` packages. Weirdly, it was resolved by creating a new Python 3.8 `conda environment`, in which BanditPAM could be installed successfully, and then somehow (?!) fixed in `base`
+- Building the PyPy wheels on MacOS via `cibuildwheel` does not work properly; see [install_mac.md](https://github.com/ThrunGroup/BanditPAM/blob/main/docs/install_mac.md)
 
 ### Potential Cache Improvements:
 - potentially transpose cache to avoid false sharing
