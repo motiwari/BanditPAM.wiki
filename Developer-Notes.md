@@ -12,7 +12,14 @@ This is a space for code contributors to keep track of notes and learnings that 
 ### Gotchas:
 - `setuptools` will always, at least partly, use the compiler that Python was compiled with. This causes a problem, e.g., when trying to install `clang`-compiled BanditPAM on `gcc`-compiled Python and was resulting in errors. This CANNOT be fixed by modifying the `CC` environment variable. See https://github.com/pypa/setuptools/issues/1732
 - You may occasionally get a bug like `(Producer: 'LLVM13.0.0' Reader: 'LLVM 12.0.0')`; somehow this was the case in `base` after uninstalling and reinstalling some `brew` packages. Weirdly, it was resolved by creating a new Python 3.8 `conda environment`, in which BanditPAM could be installed successfully, and then somehow (?!) fixed in `base`
-- Building the PyPy wheels on MacOS via `cibuildwheel` does not work properly; see [install_mac.md](https://github.com/ThrunGroup/BanditPAM/blob/main/docs/install_mac.md)
+- Building the PyPy wheels on MacOS via `cibuildwheel` does not work properly; see [install_mac.md](https://github.com/ThrunGroup/BanditPAM/blob/main/docs/install_mac.md). We get an error in the Github Actions like the one below. I separately tried adding [this gist](https://gist.github.com/yatsu/47bdde35e8abbe7d14bbe730342aa9e0) to the `.yml`, as well as [this suggestion](https://github.com/numpy/numpy/issues/15947#issuecomment-686159427), but neither worked. A future possibility is to a) upgrade the Accelerate framework on the runner, b) avoid using the Accelerate framework for the PyPy builds, c) try a version of `macos` on the runner that's later than `macos 10.15` (but this might hurt backwards compatibility), or d) try to modify the PyPy build's `numpy` installation once it has been instantiated
+
+```
+RuntimeError: Polyfit sanity test emitted a warning, most likely due to using a buggy Accelerate backend. If you compiled yourself, more information is available at https://numpy.org/doc/stable/user/building.html#accelerated-blas-lapack-libraries Otherwise report this to the vendor that provided NumPy.
+    RankWarning: Polyfit may be poorly conditioned
+```
+
+
 
 ### Potential Cache Improvements:
 - potentially transpose cache to avoid false sharing
