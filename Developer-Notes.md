@@ -19,7 +19,7 @@ RuntimeError: Polyfit sanity test emitted a warning, most likely due to using a 
     RankWarning: Polyfit may be poorly conditioned
 ```
 
-
+- It appears that CPython >= 3.10 is compiled with clang in cibuildwheel, whereas CPython <= 3.9 is compiled with `gcc`. This affects how libraries like `omp` vs. `gomp` should be linked.
 
 ### Potential Cache Improvements:
 - potentially transpose cache to avoid false sharing
